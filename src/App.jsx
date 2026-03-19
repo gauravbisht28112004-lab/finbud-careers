@@ -1,21 +1,20 @@
 import { useState } from 'react'
-import { Routes, Route, Link, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 
 import AdminLogin from "./components/sections/AdminLogin"
-import Header from './components/layout/Header'
 import PageContainer from './components/layout/PageContainer'
 import CareersHero from './components/sections/CareersHero'
 import AboutFinbud from './components/sections/AboutFinbud'
 import OpenPositions from './components/sections/OpenPositions'
 import ApplicationForm from './components/sections/ApplicationForm'
 import AdminDashboard from './components/sections/AdminDashboard'
+import Header from './components/layout/Header'
 
 import { positions } from './data/positions'
 
 // ✅ PROTECTED ROUTE
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("admin-token")
-
   return token ? children : <Navigate to="/admin/login" />
 }
 
@@ -35,7 +34,6 @@ const initialForm = {
 
 // ✅ CAREERS PAGE
 function CareersPage() {
-
   const [step, setStep] = useState(1)
   const [selectedPosition, setSelectedPosition] = useState(positions[0])
   const [form, setForm] = useState(initialForm)
@@ -49,25 +47,15 @@ function CareersPage() {
 
   const handleSelectPosition = (position) => {
     setSelectedPosition(position)
-    setForm((prev) => ({
-      ...prev,
-      selectedRole: position.title
-    }))
+    setForm((prev) => ({ ...prev, selectedRole: position.title }))
   }
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-
-      {/* ❌ REMOVE THIS BUTTON (IMPORTANT) */}
-      {/* <Link to="/admin">Go to Admin</Link> */}
-
       <PageContainer>
-
         <Header step={step} totalSteps={3} />
         <CareersHero step={step} totalSteps={3} />
-
         {step === 1 && <AboutFinbud onNext={next} />}
-
         {step === 2 && (
           <OpenPositions
             positions={positions}
@@ -77,7 +65,6 @@ function CareersPage() {
             onPrev={prev}
           />
         )}
-
         {step === 3 && (
           <ApplicationForm
             selectedPosition={selectedPosition}
@@ -87,23 +74,15 @@ function CareersPage() {
             onPrev={prev}
           />
         )}
-
       </PageContainer>
     </div>
   )
 }
 
-// ✅ ADMIN PAGE WRAPPER
+// ✅ ADMIN PAGE — NO back link here, AdminDashboard has its own
 function AdminPage() {
   return (
-    <div className="min-h-screen bg-slate-50 p-6">
-
-      <div className="mb-4">
-        <Link to="/" className="text-blue-600 underline">
-          ← Back to Careers
-        </Link>
-      </div>
-
+    <div className="min-h-screen bg-slate-50">
       <AdminDashboard />
     </div>
   )
@@ -113,10 +92,7 @@ function AdminPage() {
 export default function App() {
   return (
     <Routes>
-
       <Route path="/" element={<CareersPage />} />
-
-      {/* 🔐 PROTECTED ADMIN */}
       <Route
         path="/admin"
         element={
@@ -125,9 +101,7 @@ export default function App() {
           </ProtectedRoute>
         }
       />
-
       <Route path="/admin/login" element={<AdminLogin />} />
-
     </Routes>
   )
 }
